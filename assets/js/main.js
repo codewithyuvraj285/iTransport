@@ -1,9 +1,6 @@
 (function(){
 var WA='910000000000',MAIL='hello@itransport.in';
 var $=function(i){return document.getElementById(i)};
-var sel=[];
-try{sel=JSON.parse(localStorage.getItem('it_sel')||'[]')}catch(e){}
-function save(){try{localStorage.setItem('it_sel',JSON.stringify(sel))}catch(e){}}
 
 /* header */
 var hd=document.querySelector('header.site');
@@ -21,51 +18,54 @@ if('IntersectionObserver' in window){
 
 /* counters */
 function count(el){
-  var to=+el.dataset.to,suf=el.dataset.suf||'',s=performance.now(),d=+(el.dataset.d||1800);
+  var to=+el.dataset.to,suf=el.dataset.suf||'',s=performance.now(),d=1600;
   (function f(n){var k=Math.min((n-s)/d,1);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('en-IN')+suf;if(k<1)requestAnimationFrame(f)})(s);
 }
 if('IntersectionObserver' in window){
-  var co=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){count(e.target);var r=e.target.closest('.ring');if(r)r.classList.add('go');co.unobserve(e.target)}})},{threshold:.4});
+  var co=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){count(e.target);co.unobserve(e.target)}})},{threshold:.4});
   document.querySelectorAll('[data-to]').forEach(function(el){co.observe(el)});
 }else document.querySelectorAll('[data-to]').forEach(function(el){el.textContent=(+el.dataset.to).toLocaleString('en-IN')+(el.dataset.suf||'')});
 
-/* enquiry */
+/* gallery filter + lightbox */
+document.querySelectorAll('.fl button').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('.fl button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+  document.querySelectorAll('.gal figure').forEach(function(p){p.style.display=(b.dataset.f=='all'||p.dataset.c==b.dataset.f)?'':'none'})}});
+var lb=$('lb');
+if(lb){
+  document.querySelectorAll('[data-zoom]').forEach(function(f){f.addEventListener('click',function(){lb.querySelector('img').src=f.dataset.zoom;lb.classList.add('on')})});
+  lb.onclick=function(){lb.classList.remove('on')};
+  addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
+}
+
+/* demo request */
 function msg(){
   var g=function(i){return $(i)?$(i).value:''};
-  return 'Hi iTransport, I need a quote.'+(sel.length?' Vehicles: '+sel.join(', ')+'.':'')+(g('nm')?' Name: '+g('nm')+'.':'')+(g('ph')?' Phone: '+g('ph')+'.':'')+(g('rt')?' Route: '+g('rt')+'.':'')+(g('ms')?' '+g('ms'):'');
+  return 'Hi iTransport, I would like a demo of your transport management software.'+(g('nm')?' Name: '+g('nm')+'.':'')+(g('co')?' Company: '+g('co')+'.':'')+(g('ph')?' Phone: '+g('ph')+'.':'')+(g('ms')?' '+g('ms'):'');
 }
 function upd(){
-  if($('sel'))$('sel').innerHTML=sel.length?sel.map(function(s){return '<i>'+s+'</i>'}).join(''):'<span class="muted">No vehicle added yet. Choose from the fleet page.</span>';
-  if($('fw'))$('fw').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hi iTransport, I would like to know more about your services.'+(sel.length?' Interested in: '+sel.join(', ')+'.':''));
-  var m='mailto:'+MAIL+'?subject='+encodeURIComponent('iTransport enquiry')+'&body='+encodeURIComponent(msg());
+  if($('fw'))$('fw').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hi iTransport, I would like to know more about your transport management software.');
+  var m='mailto:'+MAIL+'?subject='+encodeURIComponent('iTransport demo request')+'&body='+encodeURIComponent(msg());
   if($('fe'))$('fe').href=m;if($('em'))$('em').href=m;
-  document.querySelectorAll('.card button[data-n]').forEach(function(b){var on=sel.indexOf(b.dataset.n)>=0;b.classList.toggle('on',on);b.textContent=on?'Added ✓':'Add to enquiry'});
-  var c=$('selc');if(c)c.textContent=sel.length?sel.length+' selected':'';
 }
-document.querySelectorAll('.card button[data-n]').forEach(function(b){b.onclick=function(){var n=b.dataset.n,i=sel.indexOf(n);if(i<0)sel.push(n);else sel.splice(i,1);save();upd()}});
-['nm','ph','rt','ms'].forEach(function(i){if($(i))$(i).addEventListener('input',upd)});
+['nm','co','ph','ms'].forEach(function(i){if($(i))$(i).addEventListener('input',upd)});
 if($('q'))$('q').onsubmit=function(e){e.preventDefault();upd();window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg()),'_blank','noopener')};
 upd();
 
-/* fleet filter */
-document.querySelectorAll('.fl button').forEach(function(b){b.onclick=function(){
-  document.querySelectorAll('.fl button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
-  document.querySelectorAll('.card[data-c]').forEach(function(p){p.style.display=(b.dataset.f=='all'||p.dataset.c==b.dataset.f)?'':'none'})}});
-
 /* chat */
 if($('cb')){
-var KB=[[/quote|price|cost|rate/,'For a price, pick your vehicle on the Fleet page and fill in the enquiry form on Contact. It opens WhatsApp with everything filled in.'],
-[/track|where|status/,'Share your shipment ID with our support desk on WhatsApp and we will send the live location.'],
-[/truck|vehicle|container|trailer|fleet|flatbed/,'We run closed container trucks, container carriers, trailers and flatbeds, plus multimodal freight. See the Fleet page.'],
-[/rail|air|sea|ship|multimodal/,'Yes, we combine road, rail, air and sea under one booking. Tell us the route and we will plan it.'],
-[/ware|store|pick|pack/,'We offer warehousing with picking, packing and dispatch. Send us your volumes for a plan.'],
-[/contact|phone|call|email|mail|whatsapp/,'Use the green WhatsApp or the email button on the right, or open the Contact page.'],
-[/hi|hello|hey|namaste/,'Hello! I can help with vehicles, quotes, tracking and contact details.']];
-var CH=['Get a quote','Our fleet','Track shipment','Contact'];
+var KB=[[/demo|trial|try/,'You can book a demo on the Demo page. Fill in the form and it opens WhatsApp with your details.'],
+[/price|cost|plan|licen/,'Pricing depends on locations and users. Send a demo request and we will share a quote.'],
+[/feature|module|what can|do/,'iTransport covers masters, D.O. registration, dispatch and challans, fuel and cash slips, freight vouchers, transport invoices, reports and salary. See the Features page.'],
+[/flow|process|step/,'The flow goes from masters to D.O. registration, dispatch entry, cash and fuel, bank payment, received quantity, freight voucher, invoice and reports. See the Workflow page.'],
+[/tech|laravel|php|stack|excel|pdf|qr/,'It is a web application on Laravel 12 and PHP 8.2, with PDF, Excel import/export and QR code support. See the Technology page.'],
+[/screen|image|photo|see/,'Open the Screens page to see the real software screens.'],
+[/contact|phone|call|email|mail|whatsapp/,'Use the green WhatsApp or the email button on the right, or open the Demo page.'],
+[/hi|hello|hey|namaste/,'Hello! Ask me about features, workflow, technology or booking a demo.']];
+var CH=['Book a demo','Features','Workflow','Technology'];
 function add(t,c){var d=document.createElement('div');d.className='m '+c;d.textContent=t;$('msgs').appendChild(d);$('msgs').scrollTop=1e5}
-function ask(q){add(q,'u');var l=q.toLowerCase(),a='I am not sure about that. A person can help on WhatsApp, or try asking about quotes, vehicles or tracking.';for(var i=0;i<KB.length;i++)if(KB[i][0].test(l)){a=KB[i][1];break}setTimeout(function(){add(a,'b')},350)}
+function ask(q){add(q,'u');var l=q.toLowerCase(),a='I am not sure about that. A person can help on WhatsApp, or ask about features, workflow, technology or a demo.';for(var i=0;i<KB.length;i++)if(KB[i][0].test(l)){a=KB[i][1];break}setTimeout(function(){add(a,'b')},350)}
 CH.forEach(function(c){var b=document.createElement('button');b.textContent=c;b.onclick=function(){ask(c)};$('chips').appendChild(b)});
-add('Hi, I am the iTransport assistant. What can I help you with?','b');
+add('Hi, I am the iTransport assistant. Ask me about the software.','b');
 $('cbt').onclick=function(){$('cb').classList.toggle('on');if($('cb').classList.contains('on'))$('ci').focus()};
 $('cx').onclick=function(){$('cb').classList.remove('on')};
 $('cf').onsubmit=function(e){e.preventDefault();var v=$('ci').value.trim();if(v){ask(v);$('ci').value=''}};
