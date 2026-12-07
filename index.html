@@ -1,102 +1,298 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Transport Management Software | iTransport</title>
-<meta name="description" content="iTransport is transport management software: D.O. registration, dispatch and challans, freight vouchers, invoices, ledgers, reports and salary in one web application.">
-<meta name="theme-color" content="#06143f">
-<link rel="icon" href="assets/img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Manrope:wght@200;300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
-</head><body>
-<header class="site light"><div class="wrap bar">
-<a class="logo" href="index.html" aria-label="iTransport home"><img src="assets/img/logo.png" alt="iTransport"></a>
-<button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
-<nav class="main"><a href="features.html">Features</a><a href="workflow.html">Workflow</a><a href="screens.html">Screens</a><a href="technology.html">Technology</a><a class="btn red" href="contact.html">Book a demo</a></nav>
-</div></header>
-<main>
-<section class="hero sw"><div class="panels" aria-hidden="true"><div class="col"><div class="trk"><img src="assets/img/truck-1.jpg" alt=""><img src="assets/img/truck-4.jpg" alt=""><img src="assets/img/truck-7.jpg" alt=""><img src="assets/img/truck-1.jpg" alt=""><img src="assets/img/truck-4.jpg" alt=""><img src="assets/img/truck-7.jpg" alt=""></div></div><div class="col"><div class="trk"><img src="assets/img/truck-5.jpg" alt=""><img src="assets/img/truck-2.jpg" alt=""><img src="assets/img/truck-8.jpg" alt=""><img src="assets/img/truck-5.jpg" alt=""><img src="assets/img/truck-2.jpg" alt=""><img src="assets/img/truck-8.jpg" alt=""></div></div><div class="col"><div class="trk"><img src="assets/img/truck-9.jpg" alt=""><img src="assets/img/truck-6.jpg" alt=""><img src="assets/img/truck-3.jpg" alt=""><img src="assets/img/truck-9.jpg" alt=""><img src="assets/img/truck-6.jpg" alt=""><img src="assets/img/truck-3.jpg" alt=""></div></div></div>
-<div class="wrap"><div class="grid">
-<div><span class="eyebrow">Transport management software</span>
-<h1>From D.O. to <em>payment.</em></h1>
-<p class="lead">iTransport runs your whole transport office on one screen. Register delivery orders, dispatch trucks, issue challans, settle freight and raise invoices, with every ledger updated automatically.</p>
-<div style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn red" href="contact.html">Book a demo</a><a class="btn w" href="screens.html">See the screens</a></div>
-<div class="chips"><span>Web based</span><span>PDF &amp; Excel</span><span>Scan to challan</span><span>Auto ledgers</span></div></div>
-<div class="stack"><div class="frame f1"><div class="tb"><i></i><i></i><i></i><span>app.itransport.in/dashboard</span></div><img src="assets/img/screens/dashboard.jpg" alt="iTransport software screen"></div><div class="frame f2"><div class="tb"><i></i><i></i><i></i><span>app.itransport.in/dispatch</span></div><img src="assets/img/screens/dispatch-entry.jpg" alt="iTransport software screen"></div><div class="frame f3"><div class="tb"><i></i><i></i><i></i><span>app.itransport.in/freight-voucher</span></div><img src="assets/img/screens/freight-voucher.jpg" alt="iTransport software screen"></div></div>
-</div></div></section>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>iTransport · Ride from D.O. to payment</title>
+<meta name="description" content="iTransport transport management software as a 3D ride: D.O. registration, dispatch and challan, fuel and cash, freight voucher, invoice and reports.">
+<meta name="theme-color" content="#050d2b"><link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<style>
+:root{--red:#e5243b;--hot:#ff3b55;--ink:#eef2ff;--mut:#9aa8d6;--bg:#050d2b;--mono:'IBM Plex Mono',monospace}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:300 17px/1.6 Manrope,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(5,13,43,.75)),linear-gradient(180deg,rgba(5,13,43,.7),transparent 20%,transparent 60%,rgba(5,13,43,.85))}
+#ld{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--bg);transition:opacity .8s,visibility .8s}
+#ld div{width:min(520px,84vw);font:400 11px var(--mono);letter-spacing:.18em;color:var(--mut)}
+#ld b{display:block;font:200 clamp(48px,9vw,104px)/1 Manrope;letter-spacing:-.05em;color:var(--ink);margin:14px 0 22px}
+#ld i{display:block;height:1px;background:var(--hot);transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 10px var(--hot)}
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 4vw;pointer-events:none}
+header>*{pointer-events:auto}
+.logo{background:#fff;border-radius:12px;padding:5px 12px;display:flex}.logo img{height:36px;width:auto}
+.hud{display:flex;align-items:center;border:1px solid rgba(238,242,255,.14);border-radius:99px;background:rgba(5,13,43,.6);backdrop-filter:blur(10px);font:400 10px var(--mono);letter-spacing:.16em;padding:0 4px}
+.hud span{padding:10px 14px;border-left:1px solid rgba(238,242,255,.1);color:var(--mut)}.hud span:first-child{border:0;color:var(--ink)}
+.hud b{color:#ffb3bd;font-weight:500;display:inline-block;min-width:3.4ch;text-align:right}
+.hud u{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--hot);box-shadow:0 0 8px var(--hot);margin-right:9px;text-decoration:none}
+nav{display:flex;gap:6px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+nav a,nav button{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid rgba(238,242,255,.22);background:rgba(5,13,43,.7);color:var(--ink);font:inherit;letter-spacing:inherit;cursor:pointer;backdrop-filter:blur(8px)}
+nav a:hover,nav button:hover{border-color:var(--hot)}nav .cta{background:var(--red);border-color:var(--red)}nav .cta:hover{background:#fff;color:var(--bg)}
+.p{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:flex-end;padding:100px 5vw 118px;opacity:0;visibility:hidden;pointer-events:none;background:linear-gradient(90deg,rgba(5,13,43,.9),rgba(5,13,43,.6) 40%,transparent 68%);text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.in{max-width:540px}.k{font:400 11px var(--mono);letter-spacing:.2em;color:var(--hot);text-transform:uppercase}
+h2{margin:16px 0 20px;font:200 clamp(40px,min(6.6vw,11vh),104px)/.94 Manrope;letter-spacing:-.05em;text-wrap:balance}
+.p.h h2{font-size:clamp(46px,min(9vw,13vh),150px)}
+.p p{margin:0 0 22px;max-width:30em;font-size:clamp(16px,1.3vw,19px);color:#cdd6f5;text-wrap:pretty}
+.ch{display:flex;flex-wrap:wrap;gap:8px;font:400 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#cdd6f5;margin-bottom:24px}
+.ch span{padding:8px 10px;border:1px solid rgba(238,242,255,.2)}
+.act{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+.b{display:inline-flex;align-items:center;gap:14px;padding:15px 22px;border:1px solid var(--hot);background:rgba(5,13,43,.7);font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;transition:.25s}
+.b:hover{background:var(--hot);color:var(--bg)}.b.r{background:var(--red);border-color:var(--red)}.b.r:hover{background:#fff;color:var(--bg)}
+.mail{font:400 11px var(--mono);letter-spacing:.14em;color:var(--mut)}
+.cue{margin-top:26px;font:400 10px var(--mono);letter-spacing:.2em}
+.shot{position:absolute;right:5vw;bottom:128px;width:min(33vw,470px);border:1px solid rgba(255,59,85,.4);background:#0a1236;box-shadow:0 24px 70px rgba(0,0,0,.6);transform:perspective(1200px) rotateY(-9deg)}
+.shot div{display:flex;gap:5px;align-items:center;padding:7px 10px;border-bottom:1px solid rgba(238,242,255,.1);font:400 9px var(--mono);color:var(--mut);letter-spacing:.1em}
+.shot i{width:6px;height:6px;border-radius:50%;background:rgba(238,242,255,.3)}.shot img{display:block;width:100%;height:auto}
+#bar{position:fixed;left:4vw;right:4vw;bottom:24px;z-index:40;height:40px}
+#bar:before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:rgba(238,242,255,.14)}
+#pg{position:absolute;left:0;top:9px;height:2px;width:0;background:var(--hot);box-shadow:0 0 10px var(--hot)}
+#bar button{position:absolute;top:4px;width:12px;height:12px;margin-left:-6px;padding:0;border-radius:50%;border:1.5px solid var(--hot);background:var(--bg);cursor:pointer;transition:.3s}
+#bar button.on{background:var(--hot);box-shadow:0 0 14px var(--hot)}
+#bar span{position:absolute;top:22px;transform:translateX(-50%);white-space:nowrap;font:400 10px var(--mono);letter-spacing:.1em;color:var(--mut);pointer-events:none;text-transform:uppercase}
+#ng{display:none;position:fixed;z-index:80;left:4vw;right:4vw;top:35vh;padding:22px;background:#0a1236;border:1px solid var(--hot)}
+main{height:1000vh}
+@media(max-width:900px){.shot,.hud{display:none}#bar span{display:none}.p{padding-bottom:96px;background:linear-gradient(0deg,rgba(5,13,43,.92) 0%,rgba(5,13,43,.7) 55%,transparent)}nav a:not(.cta){display:none}.logo img{height:30px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.001ms!important}}
+</style></head><body>
+<div id="ld" role="status"><div><span>iTRANSPORT · ROUTE 01</span><b>Loading yard.</b><i></i></div></div>
+<canvas id="c" aria-hidden="true"></canvas><div class="vig"></div>
+<header><a class="logo" href="index.html" aria-label="iTransport home"><img src="assets/img/logo.png" alt="iTransport"></a>
+<div class="hud"><span><u></u><em id="st" style="font-style:normal">AT GATE</em></span><span><b id="km">0.0</b> KM</span><span><b id="kmh">0</b> KM/H</span></div>
+<nav><a href="features.html">Features</a><a href="workflow.html">Workflow</a><a href="screens.html">Screens</a><a class="cta" href="contact.html">Book a demo ↗</a><button id="sk">Skip ↓</button></nav></header>
+<div id="ps"></div><div id="bar"><div id="pg"></div></div><main></main>
+<div id="ng" role="note">Your browser can't run the 3D ride (WebGL). Browse the <a href="features.html" style="color:#ff6b7f">Features</a> or <a href="contact.html" style="color:#ff6b7f">Book a demo</a> pages instead.</div>
+<noscript><p style="position:fixed;z-index:99;inset:40vh 4vw auto;background:#0a1236;padding:20px">This page needs JavaScript. <a href="features.html">Open the Features page.</a></p></noscript>
+<script type="module">
+import*as T from 'three';
+const $=s=>document.querySelector(s),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,ramp=(v,a,b)=>clamp((v-a)/(b-a)),ss=t=>t*t*(3-2*t);
+const pw=(K,t)=>{for(let i=1;i<K.length;i++)if(t<=K[i][0]){const[a,va]=K[i-1],[b,vb]=K[i];return lerp(va,vb,clamp((t-a)/(b-a)))}return K[K.length-1][1]};
+const S=[800,1700,2600,3500,4400,5300],END=6200,Z=34,PX=[0,...S,END];
+const TK=[[0,0],[.02,0]];S.forEach((s,i)=>{const t=(i+1)/7;TK.push([t-.028,s-35],[t+.028,s+35])});TK.push([.985,END-60],[1,END]);
+const TS=[0,1/7,2/7,3/7,4/7,5/7,6/7,1];
+const PN=[
+{k:'Transport management software',h:'From D.O.<br>to payment.',p:'iTransport runs your whole transport office on one screen. Register delivery orders, dispatch trucks, issue challans, settle freight and raise invoices, with every ledger updated automatically.',c:['Web based','PDF & Excel','Scan to challan','Auto ledgers'],hero:1},
+{k:'Stop 1 · Masters & D.O.',h:'Set up once.<br>Use everywhere.',p:'Location, city, bank, material, origin, destination, route, fuel price and party masters feed every dropdown. Delivery orders carry permits, validity, freight and shortage rules, with available quantity tracked live.',c:['10 masters','Permits','Validity'],i:'route-master',a:['features.html#masters','All masters']},
+{k:'Stop 2 · Dispatch & challan',h:'One challan<br>per truck trip.',p:'Pick the D.O., enter the vehicle and the owner fills in. Scan the T.P. text, weights fill in, the challan number is generated and the ledgers are posted.',c:['Scan','Auto number','Auto ledgers'],i:'dispatch-entry',a:['workflow.html','See the workflow']},
+{k:'Stop 3 · Fuel & cash',h:'Fuel and cash,<br>tied to the trip.',p:'Fuel slips, extra fuel slips and cash entries are linked to the vehicle and the challan, with a register for every one.',c:['Fuel slip','Extra fuel','Cash slip'],i:'fuel-slip',a:['features.html#dispatch','Dispatch features']},
+{k:'Stop 4 · Freight voucher',h:'Pay owners the<br>right amount.',p:'The freight payment voucher adds up challans and works out net freight, TDS, shortage, fuel deduction, cash advance and the final payable amount. No calculator, no second sheet.',c:['FPV','TDS','Bank payment'],i:'freight-voucher',a:['features.html#billing','Vouchers & invoice']},
+{k:'Stop 5 · Invoice',h:'Bill the party<br>in one go.',p:'Pick a D.O. and a date range. iTransport bills the challans, quantity multiplied by rate. A separate screen bills owners and brokers.',c:['Transport invoice','Date range','Ledger posted'],i:'dashboard',a:['screens.html','Browse the screens']},
+{k:'Stop 6 · Reports & salary',h:'Know what each<br>truck earns.',p:'Vehicle-wise profit and loss, D.O.-wise reports in PDF or Excel, ledger balances, plus salary master, creation and payment next to the dispatch flow.',c:['PDF','Excel','Salary','Activity log'],i:'reports',a:['technology.html','Technology']},
+{k:'End of the line',h:'Book a demo with<br>your own data flow.',p:'See your trips, challans and payments run through iTransport from the first D.O. to the last report.',end:1}];
+const STS=['AT GATE','D.O. OPEN','CHALLAN ISSUED','FUEL & CASH','FPV PAID','INVOICED','IN REPORTS','DELIVERED'];
+$('#ps').innerHTML=PN.map((n,i)=>`<section class="p${n.hero?' h':''}" id="p${i}"><div class="in"><span class="k">${n.k}</span><h2>${n.h}</h2><p>${n.p}</p>${n.c?`<div class="ch">${n.c.map(x=>`<span>${x}</span>`).join('')}</div>`:''}<div class="act">${n.hero?'<a class="b r" href="contact.html">Book a demo</a><a class="b" href="screens.html">See the screens</a>':n.end?'<a class="b r" href="contact.html">Book a demo ↗</a><a class="b" href="screens.html">Browse the screens</a><a class="mail" href="mailto:hello@itransport.in">hello@itransport.in</a><button class="b" id="back" style="cursor:pointer;color:inherit">Ride again ↑</button>':`<a class="b" href="${n.a[0]}">${n.a[1]} →</a>`}</div>${n.hero?'<div class="cue">SCROLL = DRIVE ↓</div>':''}</div>${n.i?`<div class="shot"><div><i></i><i></i><i></i>app.itransport.in/${n.i}</div><img src="assets/img/screens/${n.i}.jpg" alt="iTransport ${n.i.replace('-',' ')} screen" loading="lazy"></div>`:''}</section>`).join('');
+const PE=PN.map((_,i)=>$('#p'+i)),PL=['Gate','D.O.','Dispatch','Fuel','Voucher','Invoice','Reports','Demo'];
+const bar=$('#bar'),DOTS=PX.map((x,i)=>{const p=x/END*100,b=document.createElement('button'),s=document.createElement('span');b.style.left=s.style.left=p+'%';b.setAttribute('aria-label','Go to '+PL[i]);s.textContent=PL[i];b.onclick=()=>scrollTo({top:TS[i]*(document.documentElement.scrollHeight-innerHeight)});bar.append(b,s);return b});
+const goEnd=()=>scrollTo({top:document.documentElement.scrollHeight});$('#sk').onclick=goEnd;$('#back')&&($('#back').onclick=()=>scrollTo({top:0,behavior:'smooth'}));
+let ok=false;try{const t=document.createElement('canvas');ok=!!(t.getContext('webgl2')||t.getContext('webgl'))}catch(e){}
+if(!ok){$('#ng').style.display='block';$('#ld').style.display='none';throw 0}
+const low=matchMedia('(max-width:820px)').matches||(navigator.hardwareConcurrency||8)<=4;
+const R=new T.WebGLRenderer({canvas:$('#c'),antialias:!low,alpha:false});R.setPixelRatio(low?1:Math.min(1.75,devicePixelRatio||1));R.setClearColor(0x050d2b);
+const scene=new T.Scene();scene.fog=new T.Fog(0x050d2b,160,1200);const cam=new T.PerspectiveCamera(58,1,.5,4000);
+const rs=()=>{R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=innerWidth<innerHeight?76:58;cam.updateProjectionMatrix()};addEventListener('resize',rs);rs();
+/* geometry helpers */
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const seg=(a,p,q)=>a.push(...p,...q),poly=(a,P,c)=>{for(let i=0;i<P.length-1;i++)seg(a,P[i],P[i+1]);c&&seg(a,P[P.length-1],P[0])};
+const box=(a,x0,y0,z0,x1,y1,z1)=>{[[x0,z0],[x1,z0],[x1,z1],[x0,z1]].forEach((p,i,A)=>{const q=A[(i+1)%4];seg(a,[p[0],y0,p[1]],[q[0],y0,q[1]]);seg(a,[p[0],y1,p[1]],[q[0],y1,q[1]]);seg(a,[p[0],y0,p[1]],[p[0],y1,p[1]])})};
+const ring=(a,c,r,n=20,ax='y')=>{const P=[];for(let i=0;i<n;i++){const t=i/n*6.2832,s=Math.cos(t)*r,u=Math.sin(t)*r;P.push(ax=='y'?[c[0]+s,c[1],c[2]+u]:ax=='z'?[c[0]+s,c[1]+u,c[2]]:[c[0],c[1]+s,c[2]+u])}poly(a,P,1)};
+const WP=[],wins=(x0,y0,z0,x1,y1,z1,n)=>{for(let k=0;k<n;k++){const y=y0+2+rnd()*(y1-y0-3);if(rnd()<.5)WP.push(x0+rnd()*(x1-x0),y,rnd()<.5?z0:z1);else WP.push(rnd()<.5?x0:x1,y,z0+rnd()*(z1-z0))}};
+const mk=a=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(a,3));return g};
+const lm=(c,o)=>new T.LineBasicMaterial({color:c,transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false});
+const add=(a,m,par=scene)=>{const o=new T.LineSegments(mk(a),m);par.add(o);return o};
+const tc=document.createElement('canvas');tc.width=tc.height=64;{const g=tc.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff');r.addColorStop(.25,'rgba(255,255,255,.55)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64)}
+const tex=new T.CanvasTexture(tc),pm=(c,s,o)=>new T.PointsMaterial({color:c,size:s,map:tex,transparent:true,opacity:o,depthWrite:false,blending:T.AdditiveBlending});
+const pts=(a,m,par=scene)=>{const p=new T.Points(mk(a),m);par.add(p);return p};
+const W=[],RD=[],D=[],C=[],LP=[],RL=[];
+/* road, lamps, ground */
+/* road: IRC-style 2-lane carriageway (1 unit = 0.5 m). Edge lines, shoulders, lane centre line, arrows, cat's-eyes, barriers, street lights */
+const CE=[],LANE=-3.5,X0=-120,X1=END+200;
+const nearStop=x=>{for(let i=0;i<S.length;i++)if(Math.abs(x-S[i])<110)return 1;return Math.abs(x-END)<110||Math.abs(x-45)<60};
+[-7,7].forEach(z=>{seg(W,[X0,0,z],[X1,0,z]);seg(W,[X0,0,z*.957],[X1,0,z*.957])});
+[-10.5,10.5].forEach(z=>seg(D,[X0,0,z],[X1,0,z]));
+for(let x=X0;x<X1;x+=15){const a=x,b=x+6;if(nearStop((a+b)/2)){}else{[-.15,.15].forEach(z=>seg(W,[a,0,z],[b,0,z]));seg(W,[a,0,-.15],[a,0,.15]);seg(W,[b,0,-.15],[b,0,.15])}}
+{let a=null;for(let x=X0;x<=X1;x+=5){const n=nearStop(x);if(n&&a===null)a=x;if((!n||x>=X1)&&a!==null){[-.5,.5].forEach(z=>seg(W,[a,0,z],[x,0,z]));a=null}}}
+const arrow=(x,z,dir)=>{const P=[[0,-.6],[6,-.6],[6,-1.6],[10,0],[6,1.6],[6,.6],[0,.6]].map(([u,v])=>[x+dir*u,.02,z+v*dir]);poly(W,P,1)};
+[...S.map(s=>s-150),END-150,150,330].forEach(x=>{arrow(x,LANE,1);arrow(x+40,LANE,1);arrow(x+14,-LANE,-1)});
+for(let x=X0;x<X1;x+=30){CE.push(x,.15,0);CE.push(x+15,.15,-6.7);CE.push(x+15,.15,6.7)}
+for(let x=-80;x<X1-60;x+=45)[-1,1].forEach(s=>{const z=s*11.5,h=18;box(D,x-.35,0,z-.35,x+.35,.5,z+.35);seg(D,[x,.5,z],[x,h,z]);seg(D,[x-.3,.5,z-.3*s],[x-.15,h,z-.15*s]);seg(D,[x+.3,.5,z-.3*s],[x+.15,h,z-.15*s]);
+ const cp=[[x,h,z],[x,h+1.1,z-s*1.2],[x,h+1.3,z-s*3.2],[x,h+1,z-s*5.2]];poly(D,cp);box(D,x-1.8,h+.5,z-s*7.2,x+1.8,h+1,z-s*5);seg(D,[x-1.8,h+.5,z-s*7.2],[x+1.8,h+.5,z-s*5]);LP.push(x,h+.4,z-s*6.1)});
+for(let x=X0;x<X1-40;x+=8){if(nearStop(x)||Math.abs(x-45)<40)continue;[-1,1].forEach(s=>{const z=s*10.9;seg(D,[x,0,z],[x,2.3,z]);seg(W,[x,1.45,z],[x+8,1.45,z]);seg(W,[x,2.05,z],[x+8,2.05,z]);seg(D,[x,2.05,z],[x,2.05,z+s*.5])})}
+for(let x=-120;x<END+200;x+=48)seg(D,[x,-.1,-420],[x,-.1,420]);
+for(let z=-420;z<=420;z+=48)seg(D,[-120,-.1,z],[END+200,-.1,z]);
+/* --- architecture helpers (1 unit = 0.5 m): window grids, columns, floor slabs --- */
+const PK=[];
+const fz=(a,x0,x1,y0,y1,z)=>poly(a,[[x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z]],1);
+const fx=(a,x,y0,y1,z0,z1)=>poly(a,[[x,y0,z0],[x,y0,z1],[x,y1,z1],[x,y1,z0]],1);
+const wgZ=(a,x0,x1,y0,y1,z,nx,ny,e=.7)=>{const cw=(x1-x0)/nx,ch=(y1-y0)/ny;for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)fz(a,x0+i*cw+e,x0+(i+1)*cw-e,y0+j*ch+e*.8,y0+(j+1)*ch-e*.8,z)};
+const wgX=(a,x,y0,y1,z0,z1,nz,ny,e=.7)=>{const cw=(z1-z0)/nz,ch=(y1-y0)/ny;for(let i=0;i<nz;i++)for(let j=0;j<ny;j++)fx(a,x,y0+j*ch+e*.8,y0+(j+1)*ch-e*.8,z0+i*cw+e,z0+(i+1)*cw-e)};
+const col=(a,x,y0,y1,z,r)=>{ring(a,[x,y0,z],r,8,'y');ring(a,[x,y1,z],r,8,'y');for(let k=0;k<4;k++){const t=k*1.5708,u=Math.cos(t)*r,v=Math.sin(t)*r;seg(a,[x+u,y0,z+v],[x+u,y1,z+v])}};
+const bays=(a,x0,x1,z0,z1,w)=>{for(let x=x0;x<=x1+.01;x+=w)seg(a,[x,0,z0],[x,0,z1]);seg(a,[x0,0,z0],[x1,0,z0])};
+const tree=(x,z,h)=>{seg(D,[x,0,z],[x,h*.55,z]);[[.5,3],[.75,2.5],[1,1.6]].forEach(([t,r])=>ring(D,[x,h*t+h*.1,z],r,8,'y'));for(let k=0;k<4;k++){const t=k*1.5708;seg(D,[x,h*.5,z],[x+Math.cos(t)*2.6,h*.62,z+Math.sin(t)*2.6]);seg(D,[x+Math.cos(t)*2.6,h*.62,z+Math.sin(t)*2.6],[x,h*1.1,z])}};
+/* city filler: blocks with floor lines, parapets and roof plant */
+for(let i=0;i<(low?220:420);i++){const x=-120+rnd()*(END+360),w=10+rnd()*24,d=10+rnd()*24,h=6+rnd()**2*46,z=rnd()<.5?75+rnd()*340:-(32+rnd()*340)-d;box(C,x,0,z,x+w,h,z+d);const fzp=z>0?z:z+d;for(let y=6;y<h-1;y+=6)seg(C,[x,y,fzp],[x+w,y,fzp]);if(h>14)box(C,x+.5,h,z+.5,x+w-.5,h+.8,z+d-.5);if(rnd()<.35)box(C,x+w*.3,h,z+d*.3,x+w*.6,h+3,z+d*.6);wins(x,0,z,x+w,h,z+d,3)}
+/* landmark 1: D.O. office. glass curtain wall, canopy, car bays, guard cabin + floating document */
+{const s=S[0],f=20,b=48,h=24;box(W,s-24,0,f,s+24,h,b);box(D,s-25,0,f-1,s+25,.8,b+1);
+ for(let y=6;y<h;y+=6)seg(W,[s-24,y,f],[s+24,y,f]);wgZ(D,s-24,s+24,6,h-1.2,f,16,3,.6);wgZ(D,s-24,s+24,.8,5.4,f,12,1,.5);
+ [-24,24].forEach(o=>wgX(D,s+o,6,h-1.2,f,b,8,3,.6));box(W,s-24.6,h,f-.6,s+24.6,h+1.4,b+.6);box(D,s-8,h+1.4,f+12,s+8,h+5,b-8);for(let x=s-7;x<s+8;x+=1.5)seg(D,[x,h+1.4,f+12],[x,h+5,f+12]);
+ box(W,s-9,9,f-6,s+9,9.8,f);[-8.4,-2.8,2.8,8.4].forEach(x=>seg(W,[x+s,0,f-5.4],[x+s,9,f-5.4]));box(RD,s-5,0,f-1,s+5,9,f);seg(RD,[s,0,f-1],[s,9,f-1]);
+ fz(RD,s-17,s-5,h-4.2,h-1.6,f-.2);RL.push(s-16,h-2.9,f-.2,s-6,h-2.9,f-.2);wins(s-24,0,f,s+24,h,b,40);
+ bays(W,s-24,s+24,11.2,18.4,4.8);for(let x=s-21.6;x<s+24;x+=4.8)seg(D,[x-1.4,.05,17.4],[x+1.4,.05,17.4]);
+ seg(W,[s-32,0,Z-12],[s-32,20,Z-12]);poly(RD,[[s-32,20,Z-12],[s-32,15,Z-12],[s-25,17.5,Z-12]],1);
+ box(D,s+30,0,Z-12,s+40,5,Z-4);box(W,s+29.4,5,Z-12.6,s+40.6,5.6,Z-3.4);fz(D,s+30.6,s+33.6,1.5,4,Z-12.05);fz(D,s+36.4,s+39.4,1.5,4,Z-12.05);seg(W,[s+40,0,Z-9],[s+40,2.4,Z-9])}
+/* landmark 2: warehouse with portal frames, dock doors + shelters, truck bays; gantry + weighbridge on the road */
+{const s=S[1],f=42,b=78,e=18,r=23,m=(f+b)/2;box(W,s-36,0,f,s+36,e,b);seg(W,[s-36,r,m],[s+36,r,m]);[s-36,s+36].forEach(x=>{seg(W,[x,e,f],[x,r,m]);seg(W,[x,e,b],[x,r,m])});
+ for(let t=.25;t<1;t+=.25){const zz=f+(m-f)*t,yy=e+(r-e)*t;seg(D,[s-36,yy,zz],[s+36,yy,zz]);seg(D,[s-36,yy,b-(m-f)*t],[s+36,yy,b-(m-f)*t])}
+ for(let x=s-36;x<=s+36;x+=8){seg(D,[x,e,f],[x,r,m]);seg(D,[x,r,m],[x,e,b]);seg(D,[x,0,f],[x,e,f])}
+ for(let x=s-36;x<=s+36;x+=2)seg(D,[x,2.4,f],[x,e,f]);seg(W,[s-36,e-1.2,f],[s+36,e-1.2,f]);box(W,s-3,r,m-1.2,s+3,r+1.6,m+1.2);
+ for(let x=s-30;x<s+30;x+=15){seg(D,[x,e+1,f+3],[x+6,e+1+(r-e)*.12*2,f+3]);fz(D,x,x+6,e+.6,e+1.4,f)}
+ box(W,s-35,0,f-3.5,s+35,2.4,f);box(W,s-36,11,f-8,s+36,11.6,f);for(let x=s-36;x<=s+36;x+=12){seg(W,[x,0,f-8],[x,11,f-8]);box(D,x-.5,0,f-8.5,x+.5,.5,f-7.5)}
+ [-22,0,22].forEach(o=>{const x=s+o;fz(RD,x-3.4,x+3.4,2.4,10.4,f-.1);for(let y=3.2;y<10.4;y+=.8)seg(D,[x-3.4,y,f-.1],[x+3.4,y,f-.1]);
+  box(D,x-4.4,2.4,f-3.4,x+4.4,11,f);box(RD,x-3,3,f-3.9,x-2.4,4.6,f-3.4);box(RD,x+2.4,3,f-3.9,x+3,4.6,f-3.4);seg(D,[x-3.4,2.4,f-3.4],[x+3.4,2.4,f-3.4]);
+  [-1,1].forEach(q=>{seg(W,[x+q*4.2,0,14],[x+q*4.2,0,36]);seg(W,[x+q*4.2,0,36],[x+q*3.2,0,38])});seg(W,[x-4.2,0,36],[x+4.2,0,36])});
+ [-30,30].forEach(o=>{fz(RD,s+o-1.2,s+o+1.2,2.4,6.8,f-.1)});wins(s-36,0,f,s+36,e,b,40);
+ PK.push([s-22,20.7,Math.PI/2,.4],[s+22,22.2,Math.PI/2,1.9]);
+ seg(W,[s,0,-9],[s,9,-9]);seg(W,[s,0,9],[s,9,9]);box(W,s-.8,8.2,-9.6,s+.8,9.8,9.6);seg(D,[s,8.2,-9.6],[s,9.8,9.6]);
+ box(W,s-14,-.4,-6.5,s+14,.1,6.5);for(let x=s-14;x<=s+14;x+=3.5)seg(D,[x,.1,-6.5],[x,.1,6.5]);[-6.5,6.5].forEach(z=>box(D,s-14.5,0,z-.4,s+14.5,.5,z+.4));
+ for(let k=0;k<4;k++)LP.push(s-12+k*8,.3,-5,s-12+k*8,.3,5);box(D,s+16,0,-15,s+23,5,-9);fz(D,s+17,s+22,1.6,4,-9.05);seg(W,[s+16,5.6,-15],[s+23,5.6,-15])}
+/* landmark 3: fuel station. canopy with six columns, pump islands, shop, price pylon, storage tanks */
+{const s=S[2];box(W,s-26,10,12,s+26,11.6,38);box(D,s-25,11.6,13,s+25,12.2,37);[-24,0,24].forEach(x=>[17,34].forEach(z=>{box(D,s+x-.8,0,z-.8,s+x+.8,.8,z+.8);seg(W,[s+x-.4,.8,z],[s+x-.4,10,z]);seg(W,[s+x+.4,.8,z],[s+x+.4,10,z])}));
+ [-14,0,14].forEach(o=>{const x=s+o;box(D,x-2,0,15,x+2,.5,35);box(RD,x-.9,.5,24,x+.9,3.8,26);box(W,x-.8,3.8,24.2,x+.8,4.8,25.8);fx(D,x+.9,1.6,3.2,24.3,25.7);fx(D,x-.9,1.6,3.2,24.3,25.7);seg(D,[x+.9,2.6,25],[x+1.7,1.4,25.4]);seg(D,[x-.9,2.6,25],[x-1.7,1.4,24.6]);seg(D,[x-.8,4.8,25],[x-.8,10,25]);
+  [16.5,33.5].forEach(z=>box(D,x-.3,0,z-.3,x+.3,2.2,z+.3));LP.push(x,9.9,20,x,9.9,30,x,4.4,24)});
+ seg(W,[s+32,0,14],[s+32,26,14]);box(W,s+28,20,13.4,s+36,30,14.6);for(let y=22.5;y<30;y+=2.5)seg(D,[s+28,y,13.3],[s+36,y,13.3]);RL.push(s+29,29,13.2,s+35,29,13.2,s+32,21,13.2);
+ box(W,s-18,0,44,s+18,8,58);box(W,s-18.6,8,43.4,s+18.6,8.8,58.6);wgZ(D,s-18,s+18,.6,7.2,44,9,1,.5);fz(RD,s-2.5,s+2.5,.2,6,43.9);fz(D,s-17,s+17,7.2,8,43.9);
+ [s-14,s-2].forEach(x=>{ring(W,[x,5.5,70],5,16,'x');ring(D,[x,5.5,70],4.5,12,'x')});for(let k=0;k<8;k++){const a=k/8*6.28;seg(D,[s-14,5.5+5*Math.cos(a),70+5*Math.sin(a)],[s-2,5.5+5*Math.cos(a),70+5*Math.sin(a)])}
+ [s-12,s-4].forEach(x=>{seg(D,[x,0,65],[x,.5,70]);seg(D,[x,0,75],[x,.5,70]);seg(D,[x,0,65],[x,0,75]);seg(D,[x,5.5,70],[x,10.8,70]);ring(D,[x,10.8,70],.8,6,'y')});
+ [s-30,s+30].forEach(x=>{for(let z=14;z<=38;z+=4)seg(D,[x,0,z],[x,2,z])});seg(W,[s-5,0,12.5],[s-5,0,38]);seg(W,[s+5,0,12.5],[s+5,0,38])}
+/* landmark 4: bank / voucher office. stepped plinth, eight columns, entablature, pediment, windows, doors */
+{const s=S[3],f=20,b=44,hh=18;[[28,5,.6],[27,4,1.2],[26,3,1.8]].forEach(([w,d,y])=>box(D,s-w,y-.6,f-d,s+w,y,b));box(W,s-22,1.8,f,s+22,hh,b);
+ for(let k=0;k<8;k++){const x=s-21+k*6;col(W,x,1.8,hh,f-1.5,.9);box(D,x-1.1,hh-.8,f-1.9,x+1.1,hh,f-1.1);box(D,x-1.1,1.8,f-1.9,x+1.1,2.5,f-1.1);seg(D,[x,1.8,f-1.5],[x,1.8,f])}
+ for(let k=0;k<7;k++){const x=s-18+k*6;fz(D,x-1.4,x+1.4,5,14,f);seg(D,[x,5,f],[x,14,f]);seg(D,[x-1.4,9.5,f],[x+1.4,9.5,f])}fz(RD,s-3,s+3,1.8,9,f-.1);seg(RD,[s,1.8,f-.1],[s,9,f-.1]);
+ box(W,s-26,hh,f-2.5,s+26,19.5,b);for(let x=s-25;x<s+26;x+=1.5)seg(D,[x,hh,f-2.5],[x,19.5,f-2.5]);
+ poly(W,[[s-26,19.5,f-2.5],[s,28,f-2.5],[s+26,19.5,f-2.5]],1);poly(D,[[s-23,20.2,f-2.5],[s,26.6,f-2.5],[s+23,20.2,f-2.5]],1);seg(D,[s-13,19.5,f-2.5],[s,25,f-2.5]);seg(D,[s+13,19.5,f-2.5],[s,25,f-2.5]);ring(RD,[s,22.4,f-2.6],1.8,12,'z');ring(RD,[s,22.4,f-2.6],1.2,10,'z');
+ [-22,22].forEach(o=>wgX(D,s+o,4,16,f,b,6,2,.8));seg(W,[s-26,19.5,b],[s,28,b]);seg(W,[s,28,b],[s+26,19.5,b]);wins(s-22,2,f,s+22,hh,b,24);[-24,24].forEach(x=>{seg(D,[s+x,0,12.5],[s+x,6,12.5]);LP.push(s+x,6.3,12.5)})}
+/* landmark 5: invoice tower. glass podium, curtain-wall shaft with fins, setback crown, spire */
+{const s=S[4],f=Z-14;box(W,s-26,0,Z-16,s+26,14,Z+16);box(W,s-27,14,Z-17,s+27,14.8,Z+17);wgZ(D,s-26,s+26,.6,13.4,Z-16,13,2,.6);[-26,26].forEach(o=>wgX(D,s+o,.6,13.4,Z-16,Z+16,8,2,.6));
+ box(W,s-14,14,f,s+14,60,Z+14);box(W,s-11,60,f+2,s+11,78,Z+12);for(let y=17.5;y<60;y+=3.5){seg(D,[s-14,y,f],[s+14,y,f]);seg(D,[s-14,y,f],[s-14,y,Z+14]);seg(D,[s+14,y,f],[s+14,y,Z+14])}
+ for(let y=63.5;y<78;y+=3.5){seg(D,[s-11,y,f+2],[s+11,y,f+2]);seg(D,[s-11,y,f+2],[s-11,y,Z+12]);seg(D,[s+11,y,f+2],[s+11,y,Z+12])}
+ for(let x=s-14;x<=s+14;x+=4)seg(D,[x,14,f],[x,60,f]);for(let x=s-11;x<=s+11;x+=4)seg(D,[x,60,f+2],[x,78,f+2]);for(let x=s-14;x<=s+14;x+=7)seg(W,[x,14.8,f-.7],[x,60,f-.7]);
+ box(W,s-11.6,78,f+1.4,s+11.6,79.4,Z+12.6);box(D,s-6,79.4,f+6,s+6,83,Z+8);fz(RD,s-6,s+6,.6,8,Z-16.1);seg(RD,[s,.6,Z-16.1],[s,8,Z-16.1]);box(W,s-8,9.5,Z-22,s+8,10.3,Z-16);[-7.5,7.5].forEach(x=>seg(W,[s+x,0,Z-21.4],[s+x,9.5,Z-21.4]));
+ wins(s-14,14,f,s+14,78,Z+14,170);seg(W,[s,79.4,Z],[s,92,Z]);RL.push(s,92.5,Z,s-14,60,f,s+14,60,f)}
+/* landmark 6: report bars + skyline */
+const BARH=[10,18,14,26,22,34,30,44],bars=[];let trend;
+{const s=S[5],bz=Z-8;seg(W,[s-36,0,bz],[s-36,54,bz]);seg(W,[s-36,0,bz],[s+36,0,bz]);for(let y=10;y<=50;y+=10)seg(D,[s-36,y,bz],[s+36,y,bz]);
+const u=[];box(u,-2,0,-2,2,1,2);const ug=mk(u),um=lm('#9fd0ff',.85);BARH.forEach((h,k)=>{const o=new T.LineSegments(ug,um);o.position.set(s-30+k*9,0,bz);o.scale.y=.01;o.userData.h=h;scene.add(o);bars.push(o)});
+const tp=[];BARH.forEach((h,k)=>tp.push([s-30+k*9,h+6,bz]));const ta=[];poly(ta,tp);tp.forEach(p=>ring(ta,p,1,8,'z'));trend=add(ta,lm('#ff6b7f',.95));trend.scale.y=.01;
+for(let k=0;k<5;k++){const x=s-40+k*18,h=24+rnd()*40;box(C,x,0,Z+18,x+12,h,Z+30);wins(x,0,Z+18,x+12,h,Z+30,8)}}
+/* docs + coins (animated) */
+const docA=[];poly(docA,[[-6,-8,0],[6,-8,0],[6,8,0],[-6,8,0]],1);seg(docA,[-6,5,0],[6,5,0]);[2,-.5,-3,-5.5].forEach((y,i)=>seg(docA,[-4,y,0],[i%2?3:4.5,y,0]));ring(docA,[3,-5.2,0],1.8,12,'z');
+const dg=mk(docA),dm=lm('#ff8a9a',.95),doc1=new T.LineSegments(dg,dm),doc2=new T.LineSegments(dg,dm);doc1.position.set(S[0],36,Z);doc2.position.set(S[4],30,Z-24);doc2.scale.setScalar(.8);scene.add(doc1,doc2);
+const coinA=[];ring(coinA,[0,0,0],5,24,'z');ring(coinA,[0,0,0],3.4,20,'z');ring(coinA,[0,0,1.2],5,24,'z');for(let k=0;k<6;k++){const a=k/6*6.28;seg(coinA,[Math.cos(a)*5,Math.sin(a)*5,0],[Math.cos(a)*5,Math.sin(a)*5,1.2])}
+const cg=mk(coinA),cm=lm('#ffd27a',.9),coins=[0,1,2].map(k=>{const o=new T.LineSegments(cg,cm);o.position.set(S[3]+(k-1)*12,36+k*2,Z-2);scene.add(o);return o});
+/* weighbridge scanner */
+const scA=[];seg(scA,[0,0,-7],[0,0,7]);for(let z=-7;z<=7;z+=1.75)seg(scA,[0,0,z],[0,-.01,z]);poly(scA,[[0,0,-7],[0,9.4,-7]]);poly(scA,[[0,0,7],[0,9.4,7]]);const scan=add(scA,lm('#ff3b55',.95));scan.position.x=S[1]+7;
+/* gates + labels */
+const label=(s,w,h)=>{const c=document.createElement('canvas');c.width=1024;c.height=Math.round(1024*h/w);const g=c.getContext('2d'),tx=new T.CanvasTexture(c),d=()=>{g.clearRect(0,0,c.width,c.height);g.font='600 '+Math.round(c.height*.5)+'px Manrope,sans-serif';g.textAlign='center';g.textBaseline='middle';g.strokeStyle='#ff3b55';g.shadowColor='#ff3b55';g.shadowBlur=14;g.lineWidth=4;g.strokeRect(6,6,c.width-12,c.height-12);g.fillStyle='#fff';g.fillText(s,512,c.height/2+2);tx.needsUpdate=true};d();document.fonts&&document.fonts.load('600 40px Manrope').then(d);const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide}));m.rotation.y=-Math.PI/2;return m};
+const gate=(x,t)=>{[-1,1].forEach(s=>{const z=s*12.5;box(W,x-1.2,0,z-1.2,x+1.2,15,z+1.2);box(D,x-2,0,z-2,x+2,.6,z+2);seg(D,[x-1.2,6,z],[x+1.2,6,z]);seg(D,[x-1.2,11,z],[x+1.2,11,z])});
+ seg(W,[x,13,-12.5],[x,13,12.5]);seg(W,[x,16,-12.5],[x,16,12.5]);for(let z=-12.5,k=0;z<12.4;z+=2.5,k++){seg(D,[x,13,z],[x,16,z]);seg(D,[x,k%2?16:13,z],[x,k%2?13:16,z+2.5])}
+ RL.push(x,16.6,-12,x,16.6,12);[-9,9].forEach(z=>seg(W,[x,16,z],[x,17.4,z]));const m=label(t,24,4.4);m.position.set(x-1.2,19.6,0);scene.add(m);seg(D,[x,0,-7],[x,0,7]);for(let z=-7;z<7;z+=1.6)seg(W,[x-1.6,0,z],[x+1.6,0,z])};
+gate(45,'iTRANSPORT · TRIP START');gate(END+36,'END OF THE LINE · BOOK A DEMO');
+/* roadside: fences, trees, speed and lay-by signs */
+const nearLM=x=>S.some(s=>Math.abs(x-s)<75)||Math.abs(x-45)<30||Math.abs(x-END-36)<30;
+for(let x=-100;x<END+200;x+=4){if(nearLM(x)||nearLM(x+4))continue;seg(D,[x,0,14],[x,3,14]);seg(D,[x,2.8,14],[x+4,2.8,14]);seg(D,[x,1.4,14],[x+4,1.4,14])}
+for(let x=-90;x<END+200;x+=34){if(nearLM(x))continue;tree(x,17.5,7+rnd()*3);if(rnd()<.7)tree(x+17,-15.5,6+rnd()*3)}
+S.concat([END]).forEach((s,i)=>{const x=s-230,z=-12.8;seg(W,[x,0,z],[x,9,z]);if(i%2==0){ring(RD,[x,11,z],2.4,16,'x');ring(D,[x,11,z],1.9,14,'x');seg(D,[x,9.8,z-1],[x,12.2,z+1])}else{fz(D,x-.2,x+.2,8,13,z);box(W,x-.3,8.6,z-2.4,x+.3,13.2,z+2.4);seg(D,[x,9.8,z-1.8],[x,12,z-1.8]);seg(D,[x,12,z-1.8],[x,12,z+1.8])}});
 
-<section style="padding-bottom:40px"><div class="wrap split top">
-<span class="eyebrow">What it is</span>
-<p class="lead rv" style="font-size:clamp(22px,2.8vw,38px)">iTransport is a web application built for transport operators who move bulk material against delivery orders. It replaces registers and spreadsheets with one connected flow, from masters and permits to challans, freight vouchers, invoices, salary and profit reports.</p>
-</div></section>
 
-<section><div class="wrap">
-<h2 class="bigtitle rv">Everything your<br>office does, connected.</h2>
-<div class="tiles">
-<div class="tile rv "><span class="n">01</span><h3>Masters</h3><p>Location, city, bank, material, origin, destination, route, fuel station price and party. Set up once, used in every dropdown.</p><ul><li>10 masters</li></ul></div>
-<div class="tile rv d1"><span class="n">02</span><h3>D.O. registration</h3><p>Delivery orders with permits, validity, freight, billing charge and shortage rules. Available quantity is tracked live.</p><ul><li>Permits</li><li>Validity</li></ul></div>
-<div class="tile rv d2"><span class="n">03</span><h3>Dispatch &amp; challan</h3><p>One challan per truck trip. Scan the T.P. text, weights fill in, the challan number is generated and ledgers are posted.</p><ul><li>Scan</li><li>Auto number</li></ul></div>
-<div class="tile rv "><span class="n">04</span><h3>Fuel &amp; cash</h3><p>Fuel slips, extra fuel slips and cash entries tied to the vehicle and the challan, with registers for every one.</p><ul><li>Fuel slip</li><li>Cash slip</li></ul></div>
-<div class="tile rv d1"><span class="n">05</span><h3>Freight voucher &amp; invoice</h3><p>Combine challans into a freight payment voucher with TDS and deductions, then bill the party for a date range.</p><ul><li>FPV</li><li>TDS</li><li>Invoice</li></ul></div>
-<div class="tile rv d2"><span class="n">06</span><h3>Reports &amp; salary</h3><p>Vehicle-wise profit and loss, D.O.-wise reports in PDF or Excel, plus salary master, creation and payment.</p><ul><li>PDF</li><li>Excel</li><li>Salary</li></ul></div>
-</div>
-<div style="margin-top:40px"><a class="btn" href="features.html">All features</a></div>
-</div></section>
-
-<section class="dark"><div class="wrap">
-<div class="showcase">
-<div><div class="frame "><div class="tb"><i></i><i></i><i></i><span>app.itransport.in/freight-voucher</span></div><img src="assets/img/screens/freight-voucher.jpg" alt="iTransport software screen"></div></div>
-<div><span class="eyebrow">Freight settlement</span><h2 class="rv" style="font-size:clamp(32px,4.4vw,64px)">Pay owners the right amount, first time.</h2>
-<p class="muted" style="margin:26px 0 34px;font-size:19px">The freight payment voucher adds up challans and works out net freight, actual freight, TDS, shortage deduction, fuel deduction, cash advance and the final payable amount. No calculator, no second sheet.</p>
-<a class="btn w" href="workflow.html">See the workflow</a></div></div>
-<div class="stats">
-<div><strong data-to="10">0</strong><span>master data modules</span></div>
-<div><strong data-to="9">0</strong><span>steps in the main flow</span></div>
-<div><strong data-to="7">0</strong><span>party ledger types</span></div>
-<div><strong>PDF + Excel</strong><span>reports and imports</span></div>
-<div><strong>QR</strong><span>code support in the stack</span></div>
-<div><strong>Log</strong><span>activity log of every change</span></div>
-</div></div></section>
-
-<div class="strip" aria-hidden="true"><div class="ghost"><span>iTRANSPORT&nbsp;&nbsp;iTRANSPORT</span></div>
-<div class="rail"><img src="assets/img/truck-1.jpg" alt="" loading="lazy"><img src="assets/img/truck-4.jpg" alt="" loading="lazy"><img src="assets/img/truck-7.jpg" alt="" loading="lazy"><img src="assets/img/truck-5.jpg" alt="" loading="lazy"><img src="assets/img/truck-2.jpg" alt="" loading="lazy"><img src="assets/img/truck-8.jpg" alt="" loading="lazy"><img src="assets/img/truck-9.jpg" alt="" loading="lazy"><img src="assets/img/truck-6.jpg" alt="" loading="lazy"><img src="assets/img/truck-3.jpg" alt="" loading="lazy"><img src="assets/img/truck-1.jpg" alt="" loading="lazy"><img src="assets/img/truck-4.jpg" alt="" loading="lazy"><img src="assets/img/truck-7.jpg" alt="" loading="lazy"><img src="assets/img/truck-5.jpg" alt="" loading="lazy"><img src="assets/img/truck-2.jpg" alt="" loading="lazy"><img src="assets/img/truck-8.jpg" alt="" loading="lazy"><img src="assets/img/truck-9.jpg" alt="" loading="lazy"><img src="assets/img/truck-6.jpg" alt="" loading="lazy"><img src="assets/img/truck-3.jpg" alt="" loading="lazy"></div></div>
-
-<section><div class="wrap split">
-<div class="pic ar43 rv"><img src="assets/img/truck-9.jpg" alt="Transport supervisor checking trucks" loading="lazy"></div>
-<div><span class="eyebrow">Made for the yard and the office</span><h2 class="rv" style="font-size:clamp(32px,4.6vw,68px)">Where trucks move, the data follows.</h2>
-<p class="muted" style="margin:28px 0 34px;font-size:19px;max-width:30em">Weights, challans, fuel and cash are recorded as the trip happens. The office sees the same numbers the yard does, so payments and bills are never a guess.</p>
-<a class="btn" href="workflow.html">See the workflow</a></div>
-</div></section>
-
-<section><div class="wrap split">
-<div><span class="eyebrow">Built for control</span><h2 class="rv" style="font-size:clamp(32px,4.6vw,68px)">The right people see the right numbers.</h2>
-<p class="muted" style="margin:28px 0 34px;font-size:19px;max-width:30em">Every figure on the dashboard covers only the locations assigned to the logged-in user. Different user types see different fields, and an activity log records who created, changed or deleted records.</p>
-<a class="btn" href="technology.html">Technology</a></div>
-<div><div class="frame "><div class="tb"><i></i><i></i><i></i><span>app.itransport.in/reports</span></div><img src="assets/img/screens/reports.jpg" alt="iTransport software screen"></div></div>
-</div></section>
-<section class="cta"><div class="wrap">
-<span class="eyebrow" style="color:#fff;opacity:.8">See it running</span>
-<h2 class="rv">Book a demo with your own data flow.</h2>
-<div style="margin-top:44px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="contact.html">Book a demo</a><a class="btn" href="screens.html">Browse the screens</a></div>
-</div></section></main>
-<footer class="site"><div class="wrap">
-<div class="fg">
-<div><a class="logo" href="index.html"><img src="assets/img/logo.png" alt="iTransport"></a><p style="max-width:26em">Transport management software for dispatch, challans, freight vouchers, invoicing and reports. One system, from delivery order to profit.</p></div>
-<div><h4>Explore</h4><a href="index.html">Home</a><a href="features.html">Features</a><a href="workflow.html">Workflow</a><a href="screens.html">Screens</a><a href="technology.html">Technology</a><a href="contact.html">Book a demo</a></div>
-<div><h4>Modules</h4><a href="features.html#masters">Masters</a><a href="features.html#dispatch">Dispatch &amp; challan</a><a href="features.html#billing">Vouchers &amp; invoice</a><a href="features.html#salary">Salary</a></div>
-<div><h4>Contact</h4><a href="mailto:hello@itransport.in">hello@itransport.in</a><a href="https://wa.me/910000000000" target="_blank" rel="noopener">+91 00000 00000</a><a href="contact.html">Book a demo</a></div>
-</div>
-<div class="big" aria-hidden="true">iTransport</div>
-<div class="legal"><span>© 2026 iTransport. All rights reserved.</span><span>Transport Management Software</span></div>
-</div></footer>
-
-<div class="fab">
-<button id="cbt" style="background:#e5243b;color:#fff" aria-label="Open chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-5.5A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></button>
-<a id="fe" href="#" style="background:#0a1b5c;color:#fff" aria-label="Email iTransport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
-<a id="fw" href="#" target="_blank" rel="noopener" style="background:#25d366;color:#fff" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.300 5.300 0 0 0 1.100 2.800 12 12 0 0 0 4.600 4c1.700.7 2.400.8 3.200.7a2.800 2.800 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.3-.2-.6-.3z"/></svg></a>
-</div>
-<div id="cb" role="dialog" aria-label="iTransport assistant"><div class="hd"><span>iTransport Assistant</span><button id="cx" aria-label="Close chat">×</button></div>
-<div id="msgs" aria-live="polite"></div><div id="chips"></div>
-<form id="cf"><input id="ci" placeholder="Ask about features, workflow, demo…" autocomplete="off"><button type="submit">Send</button></form></div>
-<script src="assets/js/main.js"></script>
-</body></html>
+/* add static geometry */
+add(W,lm('#cfd9ff',.8));add(RD,lm('#ff3b55',.95));add(D,lm('#5b72c4',.34));const cityM=lm('#3a4d8f',.38);add(C,cityM);
+pts(LP,pm('#ffd9a0',3.2,.9));pts(CE,pm('#e4eaff',2.2,.85));pts(RL,pm('#ff4a5f',4,1));pts(WP,pm('#ffc77a',2.2,.6));
+{const st=[];for(let i=0;i<900;i++){const t=rnd()*6.28,p=rnd()*1.2,r=2600;st.push(Math.cos(t)*Math.cos(p)*r+END/2,Math.abs(Math.sin(p))*r*.45+80,Math.sin(t)*Math.cos(p)*r)}pts(st,new T.PointsMaterial({color:'#c9d4ff',size:2,transparent:true,opacity:.5,sizeAttenuation:false,depthWrite:false}))}
+/* truck: 6x4 tractor + 40 ft container trailer. Metre coordinates, x forward, y up, z lateral; 1 m = 2 scene units */
+const M=2,ms=(a,p,q)=>seg(a,[p[0]*M,p[1]*M,p[2]*M],[q[0]*M,q[1]*M,q[2]*M]),mp=(a,P,c)=>{for(let i=0;i<P.length-1;i++)ms(a,P[i],P[i+1]);c&&ms(a,P[P.length-1],P[0])};
+const mb=(a,x0,y0,z0,x1,y1,z1)=>box(a,x0*M,y0*M,z0*M,x1*M,y1*M,z1*M),mr=(a,c,r,n,ax)=>ring(a,[c[0]*M,c[1]*M,c[2]*M],r*M,n,ax);
+const mcy=(a,c0,c1,r,n,ax)=>{mr(a,c0,r,n,ax);mr(a,c1,r,n,ax);for(let i=0;i<4;i++){const t=i*Math.PI/2,s=Math.cos(t)*r,u=Math.sin(t)*r,o=ax=='x'?[0,s,u]:ax=='z'?[s,u,0]:[s,0,u];ms(a,[c0[0]+o[0],c0[1]+o[1],c0[2]+o[2]],[c1[0]+o[0],c1[1]+o[1],c1[2]+o[2]])}};
+const TR=[],TRd=[],TW=[],TD=[],TL=[],TT=[],WX=[];
+/* --- 40 ft container: corrugated sides, roof ribs, corner castings, rear doors --- */
+{const x0=-12,x1=.2,y0=1.38,y1=3.97,Z=1.22;mb(TR,x0,y0,-Z,x1,y1,Z);
+for(let x=x0+.3;x<x1-.2;x+=.27)[-Z,Z].forEach(z=>ms(TRd,[x,y0+.14,z],[x,y1-.14,z]));
+[y0+.14,y1-.14].forEach(y=>[-Z,Z].forEach(z=>ms(TR,[x0,y,z],[x1,y,z])));
+for(let x=x0+.4;x<x1-.2;x+=.55)ms(TRd,[x,y1,-Z],[x,y1,Z]);ms(TR,[x0,y1,0],[x1,y1,0]);
+[x0,x1-.16].forEach(x=>[y0,y1-.14].forEach(y=>[-Z,Z-.16].forEach(z=>mb(TR,x,y,z,x+.16,y+.14,z+.16))));
+for(let y=y0+.35;y<y1-.2;y+=.3)ms(TRd,[x1,y,-Z],[x1,y,Z]);
+const d=x0-.01,e=.1,ya=y0+e,yb=y1-e;mp(TR,[[d,ya,-Z+e],[d,ya,Z-e],[d,yb,Z-e],[d,yb,-Z+e]],1);
+[-.03,.03].forEach(z=>ms(TR,[d,ya,z],[d,yb,z]));
+[-.9,-.3,.3,.9].forEach(z=>{ms(TR,[d-.05,ya+.06,z],[d-.05,yb-.06,z]);[ya+.1,yb-.1].forEach(y=>mb(TR,d-.1,y-.05,z-.09,d-.03,y+.05,z+.09));mb(TR,d-.13,2.0,z-.07,d-.05,2.14,z+.07)});
+[-.62,-.17,.17,.62].forEach(z=>ms(TRd,[d,ya+.1,z],[d,yb-.1,z]));
+[-1,1].forEach(s=>[y0+.5,(y0+y1)/2,y1-.5].forEach(y=>mb(TR,d-.04,y-.07,s*(Z-.12)-.04,d,y+.07,s*(Z-.12)+.04)));
+mp(TR,[[d-.02,3.3,.35],[d-.02,3.3,1.0],[d-.02,3.62,1.0],[d-.02,3.62,.35]],1);}
+/* --- trailer chassis: main beams, cross members, landing gear, kingpin plate, tri-axle suspension --- */
+[-.6,.6].forEach(z=>mb(TD,-11.9,1.0,z-.07,.5,1.36,z+.07));
+for(let x=-11.6;x<.4;x+=1.0){ms(TD,[x,1.14,-1.12],[x,1.14,1.12]);[-1,1].forEach(s=>ms(TD,[x,1.14,s*.6],[x,1.14,s*1.12]))}
+mb(TD,-1.7,1.14,-.55,.45,1.34,.55);mr(TD,[-.8,1.14,0],.1,8,'y');
+[-1,1].forEach(s=>{const z=s*1.0,x=-2.6;mb(TD,x-.1,.14,z-.1,x+.1,1.0,z+.1);mb(TD,x-.18,0,z-.16,x+.18,.08,z+.16);ms(TD,[x-.1,.5,z],[x+.1,.5,z])});ms(TD,[-2.6,.8,-1],[-2.6,.8,1]);ms(TD,[-2.6,.3,-1],[-2.6,.8,1]);ms(TD,[-2.6,.3,1],[-2.6,.8,-1]);ms(TD,[-2.6,.6,1.0],[-2.6,.6,1.4]);
+[-1,1].forEach(s=>{ms(TD,[-10,.55,s*1.2],[-3.5,.55,s*1.2]);[-9.5,-6.5,-3.5].forEach(x=>ms(TD,[x,.55,s*1.2],[x,1.0,s*1.2]));for(let x=-11.8;x<-.6;x+=.7)ms(TRd,[x,1.5,s*1.23],[x+.22,1.5,s*1.23])});
+[-8,-9.3,-10.6].forEach(x=>{ms(TD,[x,.52,-1.0],[x,.52,1.0]);[-1,1].forEach(s=>{ms(TD,[x-.65,.9,s*.9],[x+.65,.9,s*.9]);ms(TD,[x-.65,.9,s*.9],[x-.5,.98,s*.9]);ms(TD,[x+.65,.9,s*.9],[x+.5,.98,s*.9]);ms(TD,[x,.52,s*.9],[x,.98,s*.9]);mb(TD,x-.1,.52,s*.9-.08,x+.1,.62,s*.9+.08)});mr(TD,[x,.52,0],.14,8,'x')});
+/* rear: underride guard, number plate, tail lamps, mud flaps, conspicuity tape */
+{const x=-12.2;mb(TD,x-.05,.45,-1.22,x+.05,1.0,1.22);[-1,1].forEach(s=>ms(TD,[x+.05,1.0,s*1.0],[x+.05,1.3,s*1.0]));
+mp(TW,[[x-.06,.58,-.27],[x-.06,.58,.27],[x-.06,.72,.27],[x-.06,.72,-.27]],1);ms(TW,[x-.06,.65,-.2],[x-.06,.65,.2]);
+[-1,1].forEach(s=>{mp(TR,[[x-.03,.78,s*.98],[x-.03,.78,s*1.17],[x-.03,.94,s*1.17],[x-.03,.94,s*.98]],1);ms(TR,[x-.03,.86,s*.98],[x-.03,.86,s*1.17]);TL.push(x*M-.2,.86*M,s*1.07*M);
+mp(TD,[[x+.2,.2,s*.62],[x+.2,.95,s*.62],[x+.2,.95,s*1.2],[x+.2,.2,s*1.2]],1);ms(TD,[x+.2,.58,s*.62],[x+.2,.58,s*1.2])});
+for(let z=-1.15;z<1.1;z+=.3)ms(TR,[x-.04,.5,z],[x-.04,.5,z+.17]);}
+/* --- tractor: frame, 5th wheel, fuel tank, battery box, axles, exhaust --- */
+[-.42,.42].forEach(z=>{mb(TD,-1.9,.72,z-.05,3.9,1.06,z+.05)});for(const x of [3.7,2.6,1.5,.4,-.7,-1.9])ms(TD,[x,.9,-.47],[x,.9,.47]);
+mr(TW,[-.8,1.26,0],.46,18,'y');mr(TW,[-.8,1.26,0],.3,12,'y');mb(TD,-1.3,1.06,-.55,-.1,1.28,.55);ms(TW,[-.35,1.26,-.14],[.55,1.26,-.4]);ms(TW,[-.35,1.26,.14],[.55,1.26,.4]);
+mcy(TW,[.55,.58,-1.02],[1.95,.58,-1.02],.33,12,'x');[.8,1.7].forEach(x=>mr(TD,[x,.58,-1.02],.345,12,'x'));
+mb(TW,.6,.3,.72,1.85,.95,1.18);ms(TD,[.6,.62,.72],[1.85,.62,.72]);mb(TD,.7,.95,.8,1.7,1.0,1.1);
+[3.05,-.4,-1.7].forEach(x=>{ms(TD,[x,.52,-1.0],[x,.52,1.0]);mr(TD,[x,.52,0],x==3.05?.1:.23,10,'x')});
+[-.4,-1.7].forEach(x=>[-1,1].forEach(s=>{ms(TD,[x-.6,.86,s*.62],[x+.6,.86,s*.62]);ms(TD,[x,.52,s*.62],[x,.86,s*.62])}));[-1,1].forEach(s=>{ms(TD,[2.5,.8,s*.62],[3.6,.8,s*.62]);ms(TD,[3.05,.52,s*.62],[3.05,.8,s*.62])});
+ms(TD,[1.3,.78,0],[-.4,.55,0]);ms(TD,[-.4,.55,0],[-1.7,.55,0]);
+mcy(TW,[1.9,1.0,1.0],[1.9,3.55,1.0],.09,8,'y');mr(TW,[1.9,3.62,1.0],.13,8,'y');ms(TW,[1.8,1.9,1.0],[1.8,1.9,1.2]);
+/* --- cab: forward-control day cab with roof deflector (Tata Prima / BharatBenz / Eicher Pro class) --- */
+{const P=[[2.0,1.15],[4.0,1.15],[4.0,2.05],[3.82,3.12],[3.68,3.22],[2.0,3.22]];
+[-1,1].forEach(s=>mp(TW,P.map(([x,y])=>[x,y,s*1.25]),1));
+P.forEach(([x,y])=>ms(TW,[x,y,-1.25],[x,y,1.25]));
+mp(TW,[[2.0,3.22,-1.12],[3.68,3.22,-1.12],[3.68,3.22,1.12],[2.0,3.22,1.12]],1);
+[-1,1].forEach(s=>{mp(TW,[[3.2,3.22,s*1.1],[2.45,3.85,s*1.1],[2.0,3.85,s*1.1],[2.0,3.22,s*1.1]],1)});mp(TW,[[2.45,3.85,-1.1],[2.45,3.85,1.1],[2.0,3.85,1.1],[2.0,3.85,-1.1]],1);ms(TW,[3.2,3.22,-1.1],[2.45,3.85,-1.1]);ms(TW,[3.2,3.22,1.1],[2.45,3.85,1.1]);
+mp(TW,[[3.985,2.15,-1.12],[3.985,2.15,1.12],[3.845,3.02,1.12],[3.845,3.02,-1.12]],1);mp(TD,[[3.995,2.1,-1.18],[3.995,2.1,1.18],[3.83,3.07,1.18],[3.83,3.07,-1.18]],1);
+ms(TW,[3.99,2.2,.5],[3.89,2.95,-.45]);ms(TW,[3.99,2.2,-.1],[3.89,2.95,-1.0]);
+mp(TW,[[4.03,1.25,-.62],[4.03,1.25,.62],[4.03,1.88,.62],[4.03,1.88,-.62]],1);for(let y=1.37;y<1.85;y+=.12)ms(TD,[4.03,y,-.62],[4.03,y,.62]);ms(TW,[4.03,1.25,0],[4.03,1.88,0]);mr(TW,[4.06,1.58,0],.13,12,'x');
+[-1,1].forEach(s=>{mp(TW,[[4.03,1.28,s*.7],[4.03,1.28,s*1.2],[4.0,1.62,s*1.2],[4.03,1.62,s*.7]],1);mr(TW,[4.05,1.45,s*.95],.14,12,'x');mr(TW,[4.05,1.45,s*.95],.07,8,'x');TT.push(4.1*M,1.45*M,s*.95*M);mp(TW,[[4.03,1.68,s*.72],[4.03,1.68,s*1.1],[4.03,1.78,s*1.1],[4.03,1.78,s*.72]],1);
+ mb(TW,4.0,.55,s*.1,4.2,1.08,s*1.28);mr(TD,[4.22,.82,s*.92],.09,8,'x');
+ mp(TW,[[3.78,1.3,s*1.26],[2.25,1.3,s*1.26],[2.25,3.1,s*1.26],[3.74,3.1,s*1.26]],1);mp(TW,[[3.55,2.18,s*1.26],[2.45,2.18,s*1.26],[2.45,2.95,s*1.26],[3.5,2.95,s*1.26]],1);ms(TW,[2.55,1.95,s*1.27],[2.8,1.95,s*1.27]);
+ [[3.0,.45],[3.0,.85]].forEach(([x,y])=>{mb(TW,x,y-.03,s*1.25,x+.7,y+.03,s*1.52);ms(TD,[x+.1,y,s*1.25],[x+.1,1.15,s*1.25])});
+ ms(TW,[3.82,2.7,s*1.25],[3.7,2.55,s*1.58]);ms(TW,[3.82,2.3,s*1.25],[3.7,2.4,s*1.58]);mb(TW,3.58,2.15,s*1.58,3.78,2.85,s*1.72);mb(TW,3.68,1.9,s*1.4,3.8,2.1,s*1.52);
+ const gz=s*1.0;for(let i=0;i<=10;i++){const a=i/10*Math.PI;ms(TD,[3.05+Math.cos(a)*.68,.52+Math.sin(a)*.68,gz-.17],[3.05+Math.cos(a)*.68,.52+Math.sin(a)*.68,gz+.17])}});
+mp(TW,[[2.0,2.2,-.45],[2.0,2.2,.45],[2.0,2.9,.45],[2.0,2.9,-.45]],1);[-.3,0,.3].forEach(z=>TT.push(3.64*M,3.27*M,z*M));
+ms(TD,[2.0,1.9,-.3],[1.4,1.6,-.3]);ms(TD,[1.4,1.6,-.3],[.7,1.7,-.3]);ms(TD,[.7,1.7,-.3],[.2,2.3,-.3]);ms(TD,[2.0,1.9,.3],[1.4,1.6,.3]);ms(TD,[1.4,1.6,.3],[.7,1.7,.3]);ms(TD,[.7,1.7,.3],[.2,2.3,.3]);}
+/* wheels: tyre, bead, rim, 10-stud hub; duals on drive and trailer axles */
+const RW=1.04,wA=[];{const nn=24,Q=(r,z)=>{const P=[];for(let i=0;i<nn;i++){const t=i/nn*6.2832;P.push([Math.cos(t)*r,Math.sin(t)*r,z])}poly(wA,P,1)};
+Q(RW,.3);Q(RW,-.3);Q(RW,0);Q(.62,.28);Q(.62,-.28);Q(.22,.3);Q(.12,.3);
+for(let i=0;i<nn;i+=2){const t=i/nn*6.2832,c=Math.cos(t)*RW,s=Math.sin(t)*RW;seg(wA,[c,s,-.3],[c,s,.3])}
+for(let i=0;i<10;i++){const t=i/10*6.2832,c=Math.cos(t),s=Math.sin(t);seg(wA,[c*.22,s*.22,.3],[c*.5,s*.5,.2]);ring(wA,[c*.34,s*.34,.3],.05,6,'z')}
+for(let i=0;i<5;i++){const t=(i+.5)/5*6.2832;ring(wA,[Math.cos(t)*.42,Math.sin(t)*.42,.28],.09,8,'z')}}
+const wg=mk(wA),wm=lm('#e4eaff',.75);
+[[3.05,[-1.02,1.02]],[-.4,[-1.14,-.78,.78,1.14]],[-1.7,[-1.14,-.78,.78,1.14]],[-8,[-1.14,-.78,.78,1.14]],[-9.3,[-1.14,-.78,.78,1.14]],[-10.6,[-1.14,-.78,.78,1.14]]].forEach(([x,zs])=>zs.forEach(z=>WX.push([x*M,RW,z*M])));
+const TG=[[mk(TR),lm('#ff3b55',.95)],[mk(TRd),lm('#ff3b55',.45)],[mk(TW),lm('#e4eaff',.9)],[mk(TD),lm('#e4eaff',.42)]],gTT=mk(TT),gTL=mk(TL),pT=pm('#fff4d0',5,1),pL=pm('#ff3b55',4,1);
+const mkTruck=g=>{TG.forEach(a=>g.add(new T.LineSegments(a[0],a[1])));g.add(new T.Points(gTT,pT),new T.Points(gTL,pL));return g};
+const truck=mkTruck(new T.Group());
+const TWL=WX.map(p=>{const o=new T.LineSegments(wg,wm);o.position.set(p[0],p[1],p[2]);truck.add(o);return o});
+{const b=[];[-1.9,1.9].forEach(z=>{seg(b,[8.7,2.9,z],[90,.1,z*4]);seg(b,[8.7,2.9,z],[90,5,z*4])});add(b,lm('#ffe2a8',.12),truck)}
+scene.add(truck);
+PK.forEach(p=>{const g=mkTruck(new T.Group());WX.forEach((w,i)=>{const o=new T.LineSegments(wg,wm);o.position.set(w[0],w[1],w[2]);o.rotation.z=p[3]+i*.7;g.add(o)});g.position.set(p[0],0,p[1]);g.rotation.y=p[2];scene.add(g)});
+/* loop */
+let X=0,lx=0,v=0,lt=performance.now(),look=null,mx=0,my=0,sIdx=-1,wdx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const kmE=$('#km'),khE=$('#kmh'),pg=$('#pg'),stE=$('#st');
+const tick=()=>{requestAnimationFrame(tick);if(document.hidden)return;const now=performance.now(),dt=Math.min(64,now-lt)/1000||.016;lt=now;
+const t=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight),tg=pw(TK,t);X=lerp(X,tg,1-Math.pow(.02,dt));const dx=X-lx;lx=X;v=lerp(v,Math.abs(dx)/dt,.1);const tm=now/1000;
+let k=0;S.forEach((s,i)=>{if(Math.abs(X-s)<Math.abs(X-S[k]))k=i});const w=Math.max(ss(clamp(1-Math.abs(X-S[k])/90)),ss(clamp(1-Math.abs(X-END)/90))),we=ss(clamp(1-Math.abs(X-END)/90));
+const bob=Math.sin(now/90)*.05*clamp(v/60);truck.position.set(X,bob,LANE);TWL.forEach(o=>{o.rotation.z-=dx/RW});
+const sx=lerp(X-42,X-54,w),sy=lerp(8,12.5,w),sz=lerp(LANE,-16,w);cam.position.set(sx,sy+bob,sz);
+let gx=lerp(X+110,S[k],w),gy=lerp(4,16,w),gz=lerp(LANE,Z,w);gx=lerp(gx,END+36,we);gy=lerp(gy,8,we);gz=lerp(gz,0,we);gz+=mx*28;gy-=my*8;
+const dir=new T.Vector3(gx,gy,gz).sub(cam.position).normalize();if(!look)look=dir.clone();else look.lerp(dir,1-Math.pow(.03,dt)).normalize();cam.lookAt(cam.position.clone().add(look.clone().multiplyScalar(100)));
+scan.position.y=4.7+4.6*Math.sin(tm*1.6);doc1.rotation.y=tm*.8;doc2.rotation.y=-tm*.7;doc1.position.y=36+Math.sin(tm)*1.2;coins.forEach((c,i)=>{c.rotation.y=tm*1.2+i;c.position.y=36+i*2+Math.sin(tm*1.4+i)*1.5});
+const gr=ss(ramp(X,S[5]-260,S[5]-30));bars.forEach((b,i)=>b.scale.y=Math.max(.01,gr*b.userData.h*(.85+.15*Math.sin(tm+i))));trend.scale.y=Math.max(.01,gr*(.97+.03*Math.sin(tm)));
+let best=0,bo=0;PE.forEach((e,i)=>{const d=Math.abs(X-PX[i]);let o=i==0?1-ramp(X,10,170):i==7?ramp(X,END-120,END-40):clamp(1-(d-45)/75);if(o>bo){bo=o;best=i}e.style.opacity=o;e.style.visibility=o>0?'visible':'hidden';e.style.pointerEvents=o>.9?'auto':'none'});
+if(best!==sIdx){sIdx=best;stE.textContent=STS[best]}
+kmE.textContent=(X/100).toFixed(1);khE.textContent=Math.round(Math.min(80,v*.35));const pr=X/END*100;pg.style.width=pr+'%';DOTS.forEach((d,i)=>d.classList.toggle('on',pr>=PX[i]/END*100-.4));
+R.render(scene,cam)};
+tick();
+setTimeout(()=>{$('#ld i').style.transform='scaleX(1)';setTimeout(()=>{$('#ld b').textContent='Departing.';setTimeout(()=>{const l=$('#ld');l.style.opacity=0;l.style.visibility='hidden'},500)},1200)},50);
+</script></body></html>
