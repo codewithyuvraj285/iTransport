@@ -1,0 +1,116 @@
+/* iTransport eclipse theme: flat hero, 3D eclipse orb, responsive overrides.
+   Loaded last on every page. */
+:root{--night:#040716;--gold:#271cff;--ember:#2a1fff;--sun:#a5a0ff}
+
+/* ---------- HERO: one flat colour, no light beams, no grid ---------- */
+.hero.sw{background:#040716!important;perspective:1400px}
+.hero.sw::before,.hero.sw::after{content:none!important;display:none!important}
+.hero.sw .beams{display:none!important}
+.hero.sw .chips span{border:0;background:rgba(255,255,255,.06);box-shadow:none}
+
+/* ---------- 3D eclipse orb (hero) ---------- */
+.eclipse{position:absolute;z-index:0;right:3vw;top:calc(46% + 40px);width:min(36vw,500px);opacity:.9;aspect-ratio:1;
+  transform:translateY(-50%) rotateX(calc(var(--py,0)*-14deg)) rotateY(calc(var(--px,0)*18deg));
+  transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.eclipse i{position:absolute;inset:0;border-radius:50%;display:block}
+/* soft outer glow */
+.eclipse .e-halo{inset:-12%;background:radial-gradient(circle,rgba(39,28,255,.34) 0,rgba(42,31,255,.16) 38%,transparent 66%);
+  transform:translateZ(-60px);animation:e-breathe 7s ease-in-out infinite}
+/* rotating corona rays */
+.eclipse .e-rays{inset:-6%;background:repeating-conic-gradient(from 0deg,rgba(127,120,255,.55) 0 1.2deg,transparent 1.2deg 6deg);
+  -webkit-mask:radial-gradient(circle,transparent 34%,#000 38%,transparent 62%);mask:radial-gradient(circle,transparent 34%,#000 38%,transparent 62%);
+  transform:translateZ(-20px);animation:e-spin 90s linear infinite;opacity:.55}
+.eclipse .e-rays.b{inset:-14%;opacity:.28;animation-duration:140s;animation-direction:reverse;
+  background:repeating-conic-gradient(from 3deg,rgba(51,40,255,.6) 0 .8deg,transparent .8deg 9deg)}
+/* sun disc */
+.eclipse .e-sun{inset:14%;background:radial-gradient(circle at 50% 50%,#d8d6ff 0,#625aff 36%,#2a1fff 62%,#2a1fff 100%);
+  box-shadow:0 0 70px 16px rgba(39,28,255,.45),0 0 160px 40px rgba(42,31,255,.2);transform:translateZ(10px)}
+/* corona ring that appears at totality */
+.eclipse .e-ring{inset:12.5%;border:2px solid rgba(174,170,255,.9);filter:blur(1px);
+  box-shadow:0 0 40px 6px rgba(108,100,255,.7),inset 0 0 40px 6px rgba(108,100,255,.5);
+  transform:translateZ(30px);opacity:0;animation:e-ring 16s ease-in-out infinite}
+/* moon slides across the sun */
+.eclipse .e-moon{inset:14%;background:radial-gradient(circle at 36% 32%,#0f0f17 0,#040716 70%);
+  box-shadow:inset 0 0 40px rgba(39,28,255,.12);transform:translateZ(40px);animation:e-moon 16s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes e-moon{0%{translate:-70% 18%}38%,62%{translate:0 0}100%{translate:70% -18%}}
+@keyframes e-ring{0%,30%{opacity:0}42%,58%{opacity:1}70%,100%{opacity:0}}
+@keyframes e-spin{to{transform:translateZ(-20px) rotate(360deg)}}
+@keyframes e-breathe{0%,100%{opacity:.8;scale:1}50%{opacity:1;scale:1.06}}
+/* India map sits on top of the orb, slightly transparent so the eclipse reads through */
+.hero.sw .wm{z-index:1}
+
+/* ---------- 3D tilt on cards / sections ---------- */
+.tilt3d{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;
+  transform:perspective(900px) rotateX(var(--trx,0deg)) rotateY(var(--try,0deg)) translateZ(0);will-change:transform}
+.tilt3d:hover{box-shadow:0 30px 60px -24px rgba(39,28,255,.35)}
+.rv3{opacity:0;transform:perspective(1000px) translateY(40px) rotateX(10deg);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv3.in{opacity:1;transform:none}
+
+/* buttons: dark text on amber for contrast */
+.btn.red,.hero.sw .btns .btn.red{color:#fff!important}
+.btn.red:hover{filter:brightness(1.06)}
+
+/* ---------- RESPONSIVE ---------- */
+img,svg,video{max-width:100%}
+html,body{overflow-x:hidden}
+@media(max-width:1000px){
+  .eclipse{width:min(86vw,520px);right:-18vw;top:60%;opacity:.55}
+  .hero.sw .wrap{padding-top:130px}
+}
+@media(max-width:700px){
+  .eclipse{width:92vw;right:-34vw;top:62%;opacity:.5}
+  .hero.sw h1{font-size:clamp(34px,10.5vw,48px)}
+  .hero.sw .btns{display:flex;flex-direction:column;gap:12px}
+  .hero.sw .btns .btn{width:100%;justify-content:center;text-align:center}
+  .chips{grid-template-columns:1fr 1fr!important;max-width:none!important}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+@media(prefers-reduced-motion:reduce){
+  .eclipse i{animation:none!important}.eclipse .e-moon{translate:0 0}.eclipse .e-ring{opacity:1}
+  .rv3{opacity:1;transform:none}.tilt3d{transform:none}
+}
+
+/* ---------- inner pages: dark eclipse page header ---------- */
+.page-hero{background:#040716;color:#fff;overflow:hidden;perspective:1200px}
+.page-hero h1{color:#fff}
+.page-hero .lead{color:#cccbe8}
+.page-hero .crumbs,.page-hero .crumbs a{color:#7f78ff}
+.page-hero .num{-webkit-text-stroke:1px rgba(39,28,255,.35);transform:translateZ(0) rotateY(calc(var(--px,0)*-12deg));
+  filter:drop-shadow(0 0 30px rgba(39,28,255,.25))}
+.page-hero::after{content:"";position:absolute;right:-12vw;top:52%;width:min(46vw,560px);aspect-ratio:1;border-radius:50%;
+  translate:0 -50%;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,#040716 0 54%,rgba(127,120,255,.9) 55%,rgba(39,28,255,.35) 60%,transparent 72%);
+  animation:e-breathe 7s ease-in-out infinite;opacity:.55;z-index:0}
+.page-hero .wrap{position:relative;z-index:1}
+@media(max-width:700px){.page-hero::after{right:-40vw;width:90vw;opacity:.4}}
+
+/* hero stat boxes: no white outline */
+.hero.sw .sc>div{border:0!important;background:rgba(255,255,255,.06)!important;box-shadow:none!important}
+html{overflow-x:clip}
+
+/* sun / eclipse effect removed */
+.eclipse{display:none!important}
+.page-hero::after{display:none!important}
+main>section:not(.hero){perspective:1100px;overflow-x:clip}
+
+/* no cursor glow / click ripple / card spotlight */
+.cg,.rip{display:none!important}
+.tile::before{display:none!important}
+
+/* mobile hero fixes */
+@media(max-width:700px){
+  .hero.sw .btns{height:auto!important;min-height:0!important;align-items:stretch}
+  .hero.sw .btns .btn{flex:0 0 auto!important;height:auto!important;min-height:52px;padding:15px 20px}
+  .hero.sw .wm{opacity:.16!important}
+  .hero.sw .lead{margin:20px 0 28px}
+}
+
+/* ---- staged home-page animation helpers ---- */
+.sw-o{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.sw-i{display:inline-block;will-change:transform}
+main>section:not(.hero){overflow-x:clip}
+.hero.sw .ln{will-change:translate}
+.scroll-cue{position:absolute;left:50%;bottom:26px;width:1px;height:56px;background:rgba(255,255,255,.18);overflow:hidden;z-index:2}
+.scroll-cue span{position:absolute;left:0;top:0;width:100%;height:50%;background:#fff;animation:scroll-cue 2s cubic-bezier(.7,0,.3,1) infinite}
+@keyframes scroll-cue{0%{transform:translateY(-100%)}70%,100%{transform:translateY(300%)}}
+@media(max-width:700px){.scroll-cue{display:none}}
