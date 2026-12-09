@@ -162,14 +162,9 @@ function pf(){var H=innerHeight;pars.forEach(function(e){var r=e.getBoundingClie
  if(tk){var r=tk.getBoundingClientRect();tk.style.setProperty('--tp',Math.max(0,Math.min(1,(H-r.top)/(H+r.height))).toFixed(3))}}
 if(!reduce){var tkk=false;addEventListener('scroll',function(){if(!tkk){tkk=true;requestAnimationFrame(function(){tkk=false;pf()})}},{passive:true});addEventListener('resize',pf);pf()}
 /* tap / click ripple anywhere */
-document.addEventListener('pointerdown',function(e){if(reduce)return;var r=document.createElement('i');r.className='rip';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);setTimeout(function(){r.remove()},800)});
 /* truck: tap to honk */
 if(tk)tk.addEventListener('click',function(){tk.classList.remove('honk');void tk.offsetWidth;tk.classList.add('honk');clearTimeout(tk._h);tk._h=setTimeout(function(){tk.classList.remove('honk')},1400);
  try{var A=window.AudioContext||window.webkitAudioContext;if(A){var c=new A(),o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=310;g.gain.value=.04;o.connect(g);g.connect(c.destination);o.start();g.gain.setTargetAtTime(0,c.currentTime+.28,.03);o.stop(c.currentTime+.45)}}catch(x){}});
 /* replay block-truck drop on click */
 document.querySelectorAll('.iso').forEach(function(i){i.addEventListener('click',function(){i.classList.remove('in');void i.offsetWidth;setTimeout(function(){i.classList.add('in')},60)})});
-/* cursor glow */
-if(fine&&!reduce){var g=document.createElement('div');g.className='cg';document.body.appendChild(g);var gx=0,gy=0,tx=0,ty=0,on=false;
- addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;if(!on){on=true;gx=tx;gy=ty;requestAnimationFrame(loop)}});
- function loop(){gx+=(tx-gx)*.12;gy+=(ty-gy)*.12;g.style.transform='translate('+gx.toFixed(1)+'px,'+gy.toFixed(1)+'px)';requestAnimationFrame(loop)}}
 })();
